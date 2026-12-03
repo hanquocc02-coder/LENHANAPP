@@ -1,0 +1,17 @@
+name: Build iOS App
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Unsigned IPA
+        run: |
+          mkdir -p Payload/LENHANAPP.app
+          swiftc App.swift -sdk $(xcrun --sdk iphoneos --show-sdk-path) -target arm64-apple-ios15.0 -o Payload/LENHANAPP.app/LENHANAPP
+          cp Info.plist Payload/LENHANAPP.app/Info.plist
+          zip -r LENHANAPP.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LENHANAPP-IPA
+          path: LENHANAPP.ipa

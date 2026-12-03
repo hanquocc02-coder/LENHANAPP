@@ -8,7 +8,7 @@ jobs:
       - name: Build Unsigned IPA
         run: |
           mkdir -p Payload/LENHANAPP.app
-          swiftc App.swift -sdk $(xcrun --sdk iphoneos --show-sdk-path) -target arm64-apple-ios15.0 -o Payload/LENHANAPP.app/LENHANAPP
+          swiftc App.swift -parse-as-library -sdk $(xcrun --sdk iphoneos --show-sdk-path) -target arm64-apple-ios15.0 -o Payload/LENHANAPP.app/LENHANAPP
           cp Info.plist Payload/LENHANAPP.app/Info.plist
           zip -r LENHANAPP.ipa Payload
       - uses: actions/upload-artifact@v4
